@@ -487,63 +487,65 @@ class _ApiBarChart extends StatelessWidget {
           ),
           child: Align(
             alignment: Alignment.bottomLeft,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: List.generate(barCount, (i) {
-                final value = i < data.length
-                    ? (data[i] as MonthValue).value ?? 0
-                    : 0;
-                final barHeight =
-                    (value / maxValue) * 68 + 1; // 68 is total bar height
-                if (isEbitda) {
-                  final topHeight = barHeight * 0.55;
-                  final bottomHeight = barHeight * 0.45;
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Container(
-                          width: 14,
-                          height: topHeight,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFB6D2FF),
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(6),
+            child: SingleChildScrollView(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: List.generate(barCount, (i) {
+                  final value = i < data.length
+                      ? (data[i] as MonthValue).value ?? 0
+                      : 0;
+                  final barHeight =
+                      (value / maxValue) * 68 + 1; // 68 is total bar height
+                  if (isEbitda) {
+                    final topHeight = barHeight * 0.55;
+                    final bottomHeight = barHeight * 0.45;
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Container(
+                            width: 14,
+                            height: topHeight,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFB6D2FF),
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(6),
+                              ),
                             ),
                           ),
-                        ),
-                        Container(
-                          width: 14,
-                          height: bottomHeight,
-                          decoration: BoxDecoration(
-                            color: Color(0xFF111827),
-                            borderRadius: BorderRadius.vertical(
-                              bottom: Radius.circular(6),
+                          Container(
+                            width: 14,
+                            height: bottomHeight,
+                            decoration: BoxDecoration(
+                              color: Color(0xFF111827),
+                              borderRadius: BorderRadius.vertical(
+                                bottom: Radius.circular(6),
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  );
-                } else {
-                  // Revenue chart: solid blue bar
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: Container(
-                        width: 14,
-                        height: barHeight,
-                        decoration: BoxDecoration(
-                          color: Color(0xFF377DFF),
-                          borderRadius: BorderRadius.circular(6),
+                        ],
+                      ),
+                    );
+                  } else {
+                    // Revenue chart: solid blue bar
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                      child: Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Container(
+                          width: 14,
+                          height: barHeight,
+                          decoration: BoxDecoration(
+                            color: Color(0xFF377DFF),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                }
-              }),
+                    );
+                  }
+                }),
+              ),
             ),
           ),
         ),
